@@ -48,10 +48,10 @@ SYMBOLS = ("BTC-USD", "ETH-USD")
 TARGET_PER_SPLIT = float(os.environ.get("TARGET_PER_SPLIT", "22"))
 STOP_PER_SPLIT = float(os.environ.get("STOP_PER_SPLIT", "-30"))
 CAP_PER_SYMBOL = float(os.environ.get("CAP_PER_SYMBOL", "5000"))
-STEP_NOTIONAL = float(os.environ.get("STEP_NOTIONAL", "1500"))
-TAKE_PROFIT = 0.0025
-STOP_LOSS = -0.0035
-MAX_HOLD_SECONDS = 40 * 60
+STEP_NOTIONAL = float(os.environ.get("STEP_NOTIONAL", "1000"))
+TAKE_PROFIT = 0.0045  # must clear 0.1%/side fees with margin
+STOP_LOSS = -0.0030
+MAX_HOLD_SECONDS = 90 * 60
 POLL_SECONDS = 45
 STEP_GAP_SECONDS = 180
 COOLDOWN_SECONDS = 300
@@ -98,13 +98,9 @@ def spot_price(symbol):
         return None
 
 
-def account_equity():
+def account_cash():
     doc = http_json(f"{API_BASE}/v1/account", auth=True)
-    # Prefer the crypto domain equity; fall back to cash + market value.
-    for domain in doc.get("domains", []):
-        if domain.get("domain") == "crypto_perp":
-            return float(domain["domain_equity"])
-    return float(doc.get("cash", 0)) + float(doc.get("net_market_value", 0) or 0)
+    return float(doc.get("cash", 0))
 
 
 def open_positions():
@@ -174,7 +170,17 @@ class HarvestBot:
         if qty is not None:
             order["qty"] = f"{qty:.8f}"
         self.save_state()  # persist seq before sending: never reuse a tag
-        accepted = http_json(f"{API_BASE}/v1/orders", payload=order, auth=True)
+        try:
+            accepted = http_json(f"{API_BASE}/v1/orders", payload=order, auth=True)
+        except Exception as error:
+            body = ""
+            if hasattr(error, "read"):
+                try:
+                    body = error.read().decode()[:300]
+                except Exception:
+                    pass
+            log(f"order rejected {client_id} {symbol} {side}: {error!r} {body}")
+            return {}
         placed = accepted.get("order", {}) if isinstance(accepted, dict) else {}
         log(f"{side} {symbol} notional={notional} qty={qty} id={client_id} "
             f"status={placed.get('status')} filled={placed.get('filled_qty')}")
@@ -255,7 +261,15 @@ class HarvestBot:
     def tick(self, now):
         # Split bookkeeping: split 2 starts at 00:00Z on 2026-12-23.
         current_split = 2 if now >= SPLIT2_START else 1
-        equity = account_equity()
+        prices = {}
+        for symbol in SYMBOLS:
+            price = spot_price(symbol)
+            if price:
+                prices[symbol] = price
+                self.history[symbol].append(price)
+        positions = open_positions()
+        equity = account_cash() + sum(
+            qty * prices.get(symbol, 0) for symbol, qty in positions.items())
         if self.split_start_equity is None or current_split != self.split:
             self.split = current_split
             self.split_start_equity = equity
@@ -264,13 +278,6 @@ class HarvestBot:
             log(f"split {self.split} start equity=${equity:.2f}")
         split_pnl = equity - self.split_start_equity
 
-        prices = {}
-        for symbol in SYMBOLS:
-            price = spot_price(symbol)
-            if price:
-                prices[symbol] = price
-                self.history[symbol].append(price)
-        positions = open_positions()
         log(f"equity=${equity:.2f} split={self.split} split_pnl=${split_pnl:+.2f} "
             f"positions={positions} prices={ {k: round(v, 2) for k, v in prices.items()} }")
 

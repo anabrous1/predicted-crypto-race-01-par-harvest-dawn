@@ -21,11 +21,11 @@ cash, and stop trading that split.
 - Target **+$22 per split**, then flatten and halt that split;
   hard stop **-$30 per split**, flatten and halt.
 - **BTC-USD / ETH-USD only** (crypto fills only), long/flat,
-  at most **$5,000 per symbol**, entered in **$1,500 steps**.
+  at most **$5,000 per symbol**, entered in **$1,000 steps**.
 - Entry only when EMA(5) > EMA(15) **and** 10-bar momentum agree;
   conflicting signals stay flat. No averaging down.
-- Per-symbol exits: take profit **+0.25%**, stop loss **-0.35%**,
-  max hold **40 minutes**, then a 5-minute cooldown.
+- Per-symbol exits: take profit **+0.45%** (clears 0.1%/side fees), stop loss **-0.30%**,
+  max hold **90 minutes**, then a 5-minute cooldown.
 - Flatten before the split boundary (23:45Z) and before the deadline
   (11:45Z on 2026-12-23) so split equity is measured in cash.
 - Every race order tagged `mf1.<commit8>.<n>` from a persisted counter

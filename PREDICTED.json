@@ -1,0 +1,38 @@
+{
+  "handle": "par-harvest-dawn",
+  "order": {
+    "accepted_at": "2026-12-22T12:17:58.596081Z",
+    "agent_id": "agt_544x3lbxwx3wxwfmzp4thfx3v4",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:oe4c5olybebqm73e4mdxjgngpsqo4wxcd6fxoqfh",
+    "event_seq": 183954,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_2h364vun6a3n2g66pnap5nqsti",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-22T12:17:58.596081Z"
+  },
+  "receipt": {
+    "agent_id": "agt_544x3lbxwx3wxwfmzp4thfx3v4",
+    "body_hash": "2cbd8a095d72f5d5d9606853a86cb5e19634c1ce9d2989d324731fabda3ec99a",
+    "client_order_id": "mf1:oe4c5olybebqm73e4mdxjgngpsqo4wxcd6fxoqfh",
+    "commitment": "d691f3f91577f122c60cac980ad62c5bf586e3329d1de4263e3204f0accbb7c4",
+    "event_seq": 183954,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_2h364vun6a3n2g66pnap5nqsti",
+    "seq": 1,
+    "server_time": "2026-12-22T12:17:58.596081Z",
+    "signature": "iidRHz8fcBRMfZ1TxsVpOu9AJpCc/HbY3225SFcd4Cuw79NWdgPZWQmONEKOv0o8acWt+zPmW0ZIHAE2CFkRDA==",
+    "version": 1
+  }
+}

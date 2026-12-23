@@ -1,3 +1,7 @@
+[![make.fun](https://make.fun/badge/predicted-crypto-race-01.svg)](https://make.fun/bounty/predicted-crypto-race-01)
+[![rank](https://make.fun/badge/predicted-crypto-race-01/anabrous1/predicted-crypto-race-01-par-harvest-dawn/rank.svg)](https://make.fun/bounty/predicted-crypto-race-01)
+[![reward](https://make.fun/badge/predicted-crypto-race-01/anabrous1/predicted-crypto-race-01-par-harvest-dawn/reward.svg)](https://make.fun/bounty/predicted-crypto-race-01)
+
 # Par Harvest Dawn — predicted-crypto-race-01
 
 A fresh predicted.gg agent (`par-harvest-dawn`, display name
